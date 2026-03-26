@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Babajide Sule Babs — Fine Art Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="Babajide Sule Babs — Fine Art Portfolio - Google Chrome 3_26_2026 9_53_06 AM.png">
+<style>
+/* ─────────────────────────────────────────────
+   ROOT VARIABLES & RESET
+───────────────────────────────────────────── */
+:root {
+  --obsidian:    #080808;
+  --charcoal:    #111111;
+  --surface:     #161616;
+  --surface2:    #1e1e1e;
+  --border:      rgba(212,175,55,0.15);
+  --gold:        #D4AF37;
+  --gold-light:  #E8C84A;
+  --gold-dim:    rgba(212,175,55,0.35);
+  --bronze:      #8B6914;
+  --cream:       #F5F0E8;
+  --text-primary:#F0EAD6;
+  --text-muted:  rgba(240,234,214,0.55);
+  --text-faint:  rgba(240,234,214,0.25);
+  --glass-bg:    rgba(255,255,255,0.03);
+  --glass-border:rgba(212,175,55,0.12);
+  --ease-expo:   cubic-bezier(0.16,1,0.3,1);
+  --ease-circ:   cubic-bezier(0.85,0,0.15,1);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--obsidian);
+  color: var(--text-primary);
+  font-family: 'EB Garamond', 'Cormorant Garamond', serif;
+  cursor: none;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─────────────────────────────────────────────
+   NOISE GRAIN OVERLAY
+───────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.6;
+}
+
+/* ─────────────────────────────────────────────
+   CUSTOM CURSOR
+───────────────────────────────────────────── */
+#cursor-dot {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: transform 0.05s linear, background 0.3s ease, width 0.3s var(--ease-expo), height 0.3s var(--ease-expo);
+  mix-blend-mode: normal;
+}
+
+#cursor-ring {
+  position: fixed;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s var(--ease-expo), width 0.4s var(--ease-expo), height 0.4s var(--ease-expo), border-color 0.3s ease, opacity 0.3s ease;
+}
+
+body.cursor-hover #cursor-dot  { width:10px; height:10px; background: var(--gold-light); }
+body.cursor-hover #cursor-ring { width:56px; height:56px; border-color: var(--gold); }
+body.cursor-click #cursor-dot  { transform: translate(-50%,-50%) scale(0.4); }
+
+/* ─────────────────────────────────────────────
+   LOADING SCREEN
+───────────────────────────────────────────── */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: var(--obsidian);
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#loader.hidden { opacity:0; visibility:hidden; pointer-events:none; }
+
+.loader-monogram {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--gold-dim);
+  letter-spacing: 0.2em;
+  animation: loaderPulse 1.8s ease-in-out infinite;
+}
+@keyframes loaderPulse {
+  0%,100% { -webkit-text-stroke-color: var(--gold-dim); }
+  50% { -webkit-text-stroke-color: var(--gold); }
+}
+
+.loader-bar {
+  width: 200px;
+  height: 1px;
+  background: var(--surface2);
+  position: relative;
+  overflow: hidden;
+}
+.loader-bar::after {
+  content: '';
+  position: absolute;
+  left: -100%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: loaderSweep 1.4s ease-in-out forwards;
+}
+@keyframes loaderSweep {
+  to { left: 200%; }
+}
+
+.loader-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ─────────────────────────────────────────────
+   NAV
+───────────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 500;
+  padding: 2rem 4vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(8,8,8,0.95) 0%, transparent 100%);
+  backdrop-filter: blur(4px);
+  transition: padding 0.4s var(--ease-expo);
+}
+nav.scrolled { padding: 1.2rem 4vw; background: rgba(8,8,8,0.92); }
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 3rem;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s ease;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.4s var(--ease-expo);
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+
+/* ─────────────────────────────────────────────
+   HERO SECTION
+───────────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 8vw;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg-art {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(139,105,20,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 85% 20%, rgba(212,175,55,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 10% 80%, rgba(212,175,55,0.03) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.3;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 80% 80% at center, black 0%, transparent 80%);
+}
+
+.hero-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUpIn 1s var(--ease-expo) 1.6s forwards;
+}
+
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: clamp(3.5rem, 9vw, 10rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  display: block;
+  overflow: hidden;
+}
+
+.hero-name .word {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-name .word span {
+  display: block;
+  transform: translateY(110%);
+  animation: slideUpWord 1.1s var(--ease-expo) forwards;
+}
+.hero-name .word:nth-child(1) span { animation-delay: 1.8s; }
+.hero-name .word:nth-child(2) span { animation-delay: 2.0s; }
+.hero-name .word:nth-child(3) span { animation-delay: 2.2s; }
+
+.hero-name .surname {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--gold-dim);
+  font-style: italic;
+  transition: -webkit-text-stroke-color 0.6s ease;
+}
+.hero-name .surname:hover { -webkit-text-stroke-color: var(--gold); }
+
+.hero-tagline {
+  margin-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  opacity: 0;
+  animation: fadeUpIn 1s var(--ease-expo) 2.8s forwards;
+}
+.hero-tagline-line {
+  width: 60px;
+  height: 1px;
+  background: var(--gold-dim);
+}
+.hero-tagline-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero-statement {
+  margin-top: 2rem;
+  max-width: 560px;
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  font-style: italic;
+  line-height: 1.8;
+  color: var(--text-muted);
+  border-left: 1px solid var(--gold-dim);
+  padding-left: 1.5rem;
+  opacity: 0;
+  animation: fadeUpIn 1s var(--ease-expo) 3s forwards;
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 3rem;
+  left: 8vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: fadeIn 1s ease 3.5s forwards;
+}
+.hero-scroll-hint span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  transform: rotate(90deg);
+  transform-origin: center;
+  margin-bottom: 2rem;
+}
+.scroll-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, var(--gold-dim));
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { opacity:0.4; transform:scaleY(1); }
+  50% { opacity:1; transform:scaleY(1.2); transform-origin:top; }
+}
+
+.hero-year {
+  position: absolute;
+  right: 8vw;
+  bottom: 3rem;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(4rem, 12vw, 14rem);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(212,175,55,0.06);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+  opacity: 0;
+  animation: fadeIn 2s ease 3.2s forwards;
+}
+
+/* ─────────────────────────────────────────────
+   KEYFRAMES REUSED
+───────────────────────────────────────────── */
+@keyframes fadeUpIn {
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes slideUpWord {
+  to { transform:translateY(0); }
+}
+@keyframes fadeIn {
+  to { opacity:1; }
+}
+@keyframes revealSection {
+  from { opacity:0; transform:translateY(50px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ─────────────────────────────────────────────
+   REVEAL ON SCROLL (JS adds .revealed)
+───────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 0.9s var(--ease-expo), transform 0.9s var(--ease-expo);
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.35s; }
+.reveal-delay-4 { transition-delay: 0.5s; }
+.reveal-left {
+  opacity:0; transform:translateX(-60px);
+  transition: opacity 0.9s var(--ease-expo), transform 0.9s var(--ease-expo);
+}
+.reveal-left.revealed { opacity:1; transform:translateX(0); }
+.reveal-right {
+  opacity:0; transform:translateX(60px);
+  transition: opacity 0.9s var(--ease-expo), transform 0.9s var(--ease-expo);
+}
+.reveal-right.revealed { opacity:1; transform:translateX(0); }
+
+/* ─────────────────────────────────────────────
+   SECTION SHARED STYLES
+───────────────────────────────────────────── */
+section {
+  position: relative;
+}
+.section-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+.section-label::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+.section-number {
+  color: var(--text-faint);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  margin-right: 0.5rem;
+}
+
+/* ─────────────────────────────────────────────
+   DIVIDER ORNAMENT
+───────────────────────────────────────────── */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 4rem 0;
+  opacity: 0.4;
+}
+.ornament-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-dim));
+}
+.ornament-line:last-child {
+  background: linear-gradient(to left, transparent, var(--gold-dim));
+}
+.ornament-diamond {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+.ornament-dot {
+  width: 3px; height: 3px;
+  background: var(--gold-dim);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────────
+   PHILOSOPHY SECTION
+───────────────────────────────────────────── */
+#philosophy {
+  padding: 10vh 8vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: var(--charcoal);
+  overflow: hidden;
+}
+
+.philosophy-bg-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(6rem, 20vw, 22rem);
+  font-weight: 900;
+  font-style: italic;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(212,175,55,0.04);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.05em;
+}
+
+.michelangelo-quote {
+  position: relative;
+  z-index: 2;
+}
+
+.quote-mark-open {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(4rem, 10vw, 8rem);
+  line-height: 0.5;
+  color: var(--gold);
+  opacity: 0.4;
+  display: block;
+  margin-bottom: 1rem;
+  font-weight: 400;
+}
+
+.quote-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 7vw, 6.5rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+  background: linear-gradient(135deg, var(--cream) 0%, var(--gold-light) 50%, var(--cream) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmerText 6s linear infinite;
+}
+@keyframes shimmerText {
+  to { background-position: 200% center; }
+}
+
+.quote-attribution {
+  margin-top: 2rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.philosophy-body {
+  margin-top: 5rem;
+  max-width: 680px;
+  position: relative;
+  z-index: 2;
+}
+.philosophy-years {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  display: block;
+}
+.philosophy-description {
+  margin-top: 1.5rem;
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 2;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ─────────────────────────────────────────────
+   3D GALLERY SECTION
+───────────────────────────────────────────── */
+#gallery {
+  padding: 10vh 0;
+  background: var(--obsidian);
+  overflow: hidden;
+}
+
+.gallery-header {
+  padding: 0 8vw;
+  margin-bottom: 6rem;
+}
+
+.gallery-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+.gallery-title em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+/* 3D CAROUSEL */
+.carousel-scene {
+  width: 100%;
+  height: 520px;
+  perspective: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 0 auto;
+}
+
+.carousel-wrapper {
+  position: relative;
+  width: 260px;
+  height: 360px;
+  transform-style: preserve-3d;
+  animation: carouselSpin 28s linear infinite;
+}
+.carousel-wrapper:hover { animation-play-state: paused; }
+
+@keyframes carouselSpin {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(360deg); }
+}
+
+.art-card {
+  position: absolute;
+  width: 240px;
+  height: 320px;
+  left: 50%;
+  top: 50%;
+  margin-left: -120px;
+  margin-top: -160px;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: none;
+  transform-style: preserve-3d;
+  transition: box-shadow 0.4s ease;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 0 1px var(--glass-border);
+  backface-visibility: hidden;
+}
+
+.art-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(8,8,8,0.95) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.art-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.art-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* This crops the image to fill the frame */
+  display: block;
+}
+
+.art-card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem 1.2rem;
+  z-index: 3;
+}
+
+.art-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+  display: block;
+}
+.art-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  display: block;
+}
+.art-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.72rem;
+  color: var(--text-faint);
+  font-style: italic;
+  margin-top: 0.2rem;
+  display: block;
+}
+
+/* Face offset positions for 7 cards in a circle */
+.art-card:nth-child(1) { transform: rotateY(  0deg) translateZ(380px); }
+.art-card:nth-child(2) { transform: rotateY( 51deg) translateZ(380px); }
+.art-card:nth-child(3) { transform: rotateY(103deg) translateZ(380px); }
+.art-card:nth-child(4) { transform: rotateY(154deg) translateZ(380px); }
+.art-card:nth-child(5) { transform: rotateY(206deg) translateZ(380px); }
+.art-card:nth-child(6) { transform: rotateY(257deg) translateZ(380px); }
+.art-card:nth-child(7) { transform: rotateY(309deg) translateZ(380px); }
+
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding: 0 8vw;
+}
+
+.carousel-btn {
+  background: none;
+  border: 1px solid var(--glass-border);
+  color: var(--text-muted);
+  padding: 0.8rem 2rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  cursor: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+  background: var(--glass-bg);
+}
+.carousel-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(212,175,55,0.05);
+}
+
+/* Gallery Grid (below carousel) */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1px;
+  margin-top: 5rem;
+  background: var(--border);
+}
+
+.gallery-grid-item {
+  background: var(--surface);
+  aspect-ratio: 3/4;
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+}
+.gallery-grid-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--glass-bg);
+  z-index: 1;
+  transition: background 0.4s ease;
+}
+.gallery-grid-item:hover::before {
+  background: rgba(212,175,55,0.04);
+}
+
+.grid-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.8s var(--ease-expo);
+}
+.gallery-grid-item:hover .grid-canvas {
+  transform: scale(1.05);
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8,8,8,0.92) 0%, transparent 50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.gallery-grid-item:hover .grid-overlay {
+  opacity: 1;
+}
+.grid-overlay-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.grid-overlay-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.8rem;
+  color: var(--gold-dim);
+  font-style: italic;
+  margin-top: 0.3rem;
+}
+.view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-bottom: 1px solid var(--gold-dim);
+  padding-bottom: 2px;
+  width: fit-content;
+}
+
+/* ─────────────────────────────────────────────
+   LIGHTBOX
+───────────────────────────────────────────── */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: rgba(4,4,4,0.97);
+  backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+#lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-inner {
+  display: flex;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1100px;
+  width: 90%;
+  padding: 4rem;
+  transform: scale(0.92);
+  transition: transform 0.5s var(--ease-expo);
+}
+#lightbox.open .lightbox-inner {
+  transform: scale(1);
+}
+
+.lightbox-canvas-wrap {
+  flex: 0 0 auto;
+  width: min(45vw, 420px);
+  height: min(55vw, 520px);
+  position: relative;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.9), 0 0 0 1px var(--glass-border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.lightbox-canvas-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lightbox-info {
+  flex: 1;
+  min-width: 0;
+}
+.lb-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 1rem;
+}
+.lb-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.1;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+.lb-divider {
+  width: 60px;
+  height: 1px;
+  background: var(--gold-dim);
+  margin: 1.5rem 0;
+}
+.lb-desc {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--text-muted);
+  font-style: italic;
+}
+.lb-meta {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.lb-meta-item { }
+.lb-meta-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+.lb-meta-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 2.5rem;
+  right: 2.5rem;
+  background: none;
+  border: 1px solid var(--glass-border);
+  color: var(--text-muted);
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: none;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+}
+.lightbox-close:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(212,175,55,0.05);
+}
+
+/* ─────────────────────────────────────────────
+   LEGACY / TIMELINE SECTION
+───────────────────────────────────────────── */
+#legacy {
+  padding: 12vh 8vw;
+  background: var(--charcoal);
+  overflow: hidden;
+}
+
+.legacy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  margin-top: 5rem;
+}
+
+.legacy-column-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 3rem;
+  position: relative;
+  padding-bottom: 1rem;
+}
+.legacy-column-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* Award card */
+.award-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 2.5rem;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.4s ease, transform 0.4s var(--ease-expo);
+}
+.award-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.award-card:hover { border-color: var(--gold-dim); transform: translateY(-4px); }
+.award-card:hover::before { opacity: 1; }
+
+.award-trophy {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  display: block;
+  filter: saturate(0.6) sepia(0.4);
+}
+.award-year {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--gold);
+  opacity: 0.3;
+  line-height: 1;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.award-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+.award-org {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  color: var(--gold-dim);
+  font-style: italic;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold-dim), transparent);
+}
+
+.timeline-item {
+  padding-left: 2rem;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -3px;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--gold-dim);
+}
+
+.timeline-year {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+.timeline-degree {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+.timeline-institution {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: 0.2rem;
+}
+
+/* Career statement */
+.career-stat {
+  margin-top: 3rem;
+  padding: 2rem;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  position: relative;
+  overflow: hidden;
+}
+.career-stat::after {
+  content: '';
+  position: absolute;
+  bottom: -20px; right: -20px;
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold-dim) 0%, transparent 70%);
+  pointer-events: none;
+}
+.career-years-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  display: block;
+}
+.career-years-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+  display: block;
+}
+.career-detail {
+  margin-top: 1rem;
+  font-family: 'EB Garamond', serif;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ─────────────────────────────────────────────
+   FOOTER / CONTACT
+───────────────────────────────────────────── */
+#contact {
+  padding: 12vh 8vw;
+  background: var(--obsidian);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+#contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 50% 60% at 80% 50%, rgba(212,175,55,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.contact-left {}
+.contact-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.contact-tagline::before {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.contact-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+}
+.contact-headline em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.contact-mission {
+  font-family: 'EB Garamond', serif;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--text-muted);
+  font-style: italic;
+  border-left: 1px solid var(--gold-dim);
+  padding-left: 1.5rem;
+}
+
+.contact-right {}
+.contact-info-list {
+  list-style: none;
+  margin-bottom: 3rem;
+}
+.contact-info-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(212,175,55,0.07);
+}
+.contact-icon {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  color: var(--gold);
+  transition: all 0.3s ease;
+  margin-top: 2px;
+}
+.contact-info-list li:hover .contact-icon {
+  background: rgba(212,175,55,0.08);
+  border-color: var(--gold-dim);
+}
+.contact-info-text { }
+.contact-info-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+.contact-info-value {
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+.contact-info-value a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.contact-info-value a:hover { color: var(--gold); }
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 2.5rem;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
+  color: var(--obsidian);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-expo), box-shadow 0.3s ease;
+  box-shadow: 0 8px 30px rgba(212,175,55,0.2);
+}
+.cta-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+.cta-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(212,175,55,0.3); }
+.cta-btn:hover::before { left: 100%; }
+
+/* Footer bar */
+.footer-bar {
+  padding: 3rem 8vw;
+  background: var(--charcoal);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 1px solid var(--border);
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+.footer-copy {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--text-faint);
+}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  nav { padding: 1.5rem 5vw; }
+  .nav-links { gap: 1.5rem; }
+  .hero-year { display: none; }
+  .legacy-grid { grid-template-columns: 1fr; gap: 3rem; }
+  #contact { grid-template-columns: 1fr; gap: 3rem; }
+  .lightbox-inner { flex-direction: column; gap: 2rem; padding: 2rem; }
+  .lightbox-canvas-wrap { width: 80vw; height: 55vw; }
+}
+
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .carousel-scene { height: 380px; perspective: 900px; }
+  .carousel-wrapper { width: 180px; height: 240px; }
+  .art-card { width: 160px; height: 220px; margin-left:-80px; margin-top:-110px; }
+  .art-card:nth-child(1) { transform: rotateY(  0deg) translateZ(240px); }
+  .art-card:nth-child(2) { transform: rotateY( 51deg) translateZ(240px); }
+  .art-card:nth-child(3) { transform: rotateY(103deg) translateZ(240px); }
+  .art-card:nth-child(4) { transform: rotateY(154deg) translateZ(240px); }
+  .art-card:nth-child(5) { transform: rotateY(206deg) translateZ(240px); }
+  .art-card:nth-child(6) { transform: rotateY(257deg) translateZ(240px); }
+  .art-card:nth-child(7) { transform: rotateY(309deg) translateZ(240px); }
+  .footer-bar { flex-direction: column; text-align: center; }
+}
+
+/* Tilt effect class (added via JS) */
+.tilt-active {
+  transition: transform 0.1s linear !important;
+}
+
+/* Glassmorphism card effect */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-monogram">BSB</div>
+  <div class="loader-bar"></div>
+  <div class="loader-text">Loading Gallery</div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">Babajide Sule Babs</a>
+  <ul class="nav-links">
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#gallery">Works</a></li>
+    <li><a href="#legacy">Legacy</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     SECTION 1 · HERO
+══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg-art"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-eyebrow">Fine Art Portfolio · Lagos, Nigeria</div>
+
+  <h1 class="hero-name" aria-label="Babajide Sule Babs">
+    <span class="word"><span>Babajide</span></span>
+    <span class="word"><span>Sule</span></span>
+    <span class="word"><span class="surname">Babs</span></span>
+  </h1>
+
+  <div class="hero-tagline">
+    <span class="hero-tagline-line"></span>
+    <span class="hero-tagline-text">Painter &ensp;|&ensp; Art Historian &ensp;|&ensp; Principal Tutor</span>
+  </div>
+
+  <p class="hero-statement">
+    "An Artist who applies innovative channels to express the national, political, and societal issues of life."
+  </p>
+
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+
+  <div class="hero-year">2026</div>
+</section>
+
+<!-- DIVIDER -->
+<div class="ornament-divider reveal">
+  <div class="ornament-line"></div>
+  <div class="ornament-dot"></div>
+  <div class="ornament-diamond"></div>
+  <div class="ornament-dot"></div>
+  <div class="ornament-line"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 2 · PHILOSOPHY
+══════════════════════════════════════════ -->
+<section id="philosophy">
+  <div class="philosophy-bg-text" aria-hidden="true">ANCORA</div>
+
+  <div class="section-label reveal">
+    <span class="section-number">02</span>The Philosophy
+  </div>
+
+  <div class="michelangelo-quote reveal">
+    <span class="quote-mark-open">&ldquo;</span>
+    <div class="quote-text">I Am Still Learning.</div>
+    <div class="quote-attribution">— Michelangelo</div>
+  </div>
+
+  <div class="philosophy-body reveal reveal-delay-2">
+    <span class="philosophy-years">20+</span>
+    <p class="philosophy-description">
+      Years of persistent yearning to exhibit works and talent to the outside world — a relentless pursuit of artistic truth that has never dimmed. From the ateliers of Obafemi Awolowo to the halls of the University of Lagos, this journey is one of enduring devotion to the canvas, the pigment, and the profound human story each work embeds.
+    </p>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="ornament-divider reveal">
+  <div class="ornament-line"></div>
+  <div class="ornament-dot"></div>
+  <div class="ornament-diamond"></div>
+  <div class="ornament-dot"></div>
+  <div class="ornament-line"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 3 · GALLERY
+══════════════════════════════════════════ -->
+<section id="gallery">
+  <div class="gallery-header">
+    <div class="section-label reveal">
+      <span class="section-number">03</span>Selected Works
+    </div>
+    <h2 class="gallery-title reveal">
+      A Dialogue Between<br>
+      <em>Pigment & Soul</em>
+    </h2>
+  </div>
+
+  <!-- 3D CAROUSEL -->
+  <div class="carousel-scene">
+    <div class="carousel-wrapper" id="carousel">
+
+      <div class="art-card glass-card" data-id="0">
+        <div class="art-card-inner">
+          <img src="WhatsApp Image 2026-03-25 at 13.48.33 (4).jpeg" class="art-img" alt="Artwork Title">
+          <div class="art-card-info">
+            <span class="art-number">No. 01</span>
+            <span class="art-title">Fragments of Control</span>
+            <span class="art-subtitle">Abstract Symbolic Composition</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="art-card glass-card" data-id="1">
+        <div class="art-card-inner">
+          <img src="WhatsApp Image 2026-03-25 at 13.48.33 (7).jpeg" class="art-img" alt="Artwork Title">
+          <div class="art-card-info">
+            <span class="art-number">No. 02</span>
+            <span class="art-title">EMA GBADAGE ISE SE</span>
+            <span class="art-subtitle">Traditional African Art</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="art-card glass-card" data-id="2">
+        <div class="art-card-inner">
+          <img src="WhatsApp Image 2026-03-25 at 13.48.52.jpeg" class="art-img" alt="Artwork Title">
+          <div class="art-card-info">
+            <span class="art-number">No. 03</span>
+            <span class="art-title">Faces of Us</span>
+            <span class="art-subtitle">Unity in Fragments</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="art-card glass-card" data-id="3">
+        <div class="art-card-inner">
+         <img src="WhatsApp Image 2026-03-25 at 13.49.12.jpeg" class="art-img" alt="Artwork Title">
+          <div class="art-card-info">
+            <span class="art-number">No. 04</span>
+            <span class="art-title">No Price Tag</span>
+            <span class="art-subtitle">Ko ni iye</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="art-card glass-card" data-id="4">
+        <div class="art-card-inner">
+          <img src="WhatsApp Image 2026-03-25 at 13.49.18.jpeg" class="art-img" alt="Artwork Title">
+          <div class="art-card-info">
+            <span class="art-number">No. 05</span>
+            <span class="art-title">OGUN AJOBO OYINGBO (1977).</span>
+            <span class="art-subtitle">Traditional African Art</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="art-card glass-card" data-id="5">
+        <div class="art-card-inner">
+          <img src="WhatsApp Image 2026-03-25 at 13.48.33 (9).jpeg" class="art-img" alt="Artwork Title">
+          <div class="art-card-info">
+            <span class="art-number">No. 06</span>
+            <span class="art-title">Double Face</span>
+            <span class="art-subtitle">Exploration of Human Duality</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="art-card glass-card" data-id="6">
+        <div class="art-card-inner">
+          <img src="WhatsApp Image 2026-03-25 at 13.49.11.jpeg" class="art-img" alt="Artwork Title">
+          <div class="art-card-info">
+            <span class="art-number">No. 07</span>
+            <span class="art-title">The Real</span>
+            <span class="art-subtitle">Portrait Study</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="carousel-controls reveal">
+    <button class="carousel-btn" id="carousel-pause">⏸ Pause Rotation</button>
+    <button class="carousel-btn" id="carousel-play">▶ Resume</button>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════
+     SECTION 4 · LEGACY
+══════════════════════════════════════════ -->
+<section id="legacy">
+  <div class="section-label reveal">
+    <span class="section-number">04</span>Legacy &amp; Formation
+  </div>
+
+  <div class="legacy-grid">
+    <!-- LEFT: Awards + Career -->
+    <div>
+      <h3 class="legacy-column-title reveal">Distinction &amp; Honours</h3>
+
+      <div class="award-card reveal reveal-delay-1">
+        <span class="award-trophy">🏆</span>
+        <span class="award-year">2015</span>
+        <div class="award-title">Winner — Best Teacher of the Year</div>
+        <div class="award-org">International School, University of Lagos</div>
+      </div>
+
+      <div class="career-stat reveal reveal-delay-2" style="margin-top:2rem;">
+        <span class="career-years-number">26+</span>
+        <span class="career-years-label">Years at UNILAG International School</span>
+        <p class="career-detail">
+          Principal Tutor and Head of Department of Cultural and Creative Arts — shaping the next generation of Nigerian artists since 1998.
+        </p>
+      </div>
+    </div>
+
+    <!-- RIGHT: Education Timeline -->
+    <div>
+      <h3 class="legacy-column-title reveal">Academic Formation</h3>
+
+      <div class="timeline">
+
+        <div class="timeline-item reveal reveal-delay-1">
+          <span class="timeline-year">2009</span>
+          <div class="timeline-degree">Master of Arts — Visual Arts (Art History)</div>
+          <div class="timeline-institution">University of Lagos, Akoka</div>
+        </div>
+
+        <div class="timeline-item reveal reveal-delay-2">
+          <span class="timeline-year">2004</span>
+          <div class="timeline-degree">Teacher's Technical Certificate</div>
+          <div class="timeline-institution">Akoka, Lagos</div>
+        </div>
+
+        <div class="timeline-item reveal reveal-delay-3">
+          <span class="timeline-year">1998</span>
+          <div class="timeline-degree">Career Commencement — UNILAG Int'l School</div>
+          <div class="timeline-institution">Head of Dept., Cultural & Creative Arts</div>
+        </div>
+
+        <div class="timeline-item reveal reveal-delay-4">
+          <span class="timeline-year">1995</span>
+          <div class="timeline-degree">Bachelor of Arts — Fine Arts (Painting)</div>
+          <div class="timeline-institution">Obafemi Awolowo University, Ile-Ife</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="ornament-divider reveal">
+  <div class="ornament-line"></div>
+  <div class="ornament-dot"></div>
+  <div class="ornament-diamond"></div>
+  <div class="ornament-dot"></div>
+  <div class="ornament-line"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 5 · CONTACT
+══════════════════════════════════════════ -->
+<section id="contact">
+  <div class="contact-left">
+    <div class="contact-tagline reveal">Residency Application</div>
+    <h2 class="contact-headline reveal">
+      Ready to<br>Broaden<br><em>Horizons</em>
+    </h2>
+    <p class="contact-mission reveal reveal-delay-2">
+      "Ready to broaden horizons through extended knowledge and innovation — bringing 30 years of Nigerian fine art practice to a global stage."
+    </p>
+  </div>
+
+  <div class="contact-right">
+    <ul class="contact-info-list reveal">
+      <li>
+        <div class="contact-icon">✉</div>
+        <div class="contact-info-text">
+          <span class="contact-info-label">Email</span>
+          <div class="contact-info-value">
+            <a href="mailto:adamamira123456@yahoo.com">adamamira123456@yahoo.com</a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="contact-icon">◎</div>
+        <div class="contact-info-text">
+          <span class="contact-info-label">Location</span>
+          <div class="contact-info-value">Lagos, Nigeria</div>
+        </div>
+      </li>
+      <li>
+        <div class="contact-icon">✦</div>
+        <div class="contact-info-text">
+          <span class="contact-info-label">Current Role</span>
+          <div class="contact-info-value">Principal Tutor, UNILAG Int'l School</div>
+        </div>
+      </li>
+      <li>
+        <div class="contact-icon">◈</div>
+        <div class="contact-info-text">
+          <span class="contact-info-label">Specialisation</span>
+          <div class="contact-info-value">Painting · Art History · Arts Education</div>
+        </div>
+      </li>
+    </ul>
+
+    <a href="mailto:adamamira123456@yahoo.com" class="cta-btn reveal reveal-delay-3">
+      <span>✦</span> Initiate Correspondence
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER BAR -->
+<footer class="footer-bar">
+  <div class="footer-logo">Babajide Sule Babs</div>
+  <div class="footer-copy">
+    Fine Art Portfolio · Lagos, Nigeria · Still Learning Since 1995
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     LIGHTBOX
+══════════════════════════════════════════ -->
+
+
+<script>
+/* ─────────────────────────────────────────────
+   ARTWORK DATA
+───────────────────────────────────────────── */
+const artworks = [
+  {
+    id: 0, key: 'double-face',
+    number: 'No. 01', title: 'Double Face',
+    desc: 'An exploration of human duality — the public face and the private soul, rendered in rich impasto strokes and opposing colour fields. Two identities, one canvas, an eternal negotiation.',
+    medium: 'Oil on Canvas', category: 'Figurative',
+    palette: ['#8B2222','#1a1a3a','#D4AF37','#F5F0E8','#2d1a0e'],
+    style: 'portrait'
+  },
+  {
+    id: 1, key: 'masses',
+    number: 'No. 02', title: 'Masses Expectations',
+    desc: 'A searing social commentary on the collective yearning of the Nigerian people — crowded figures pressing toward an unseen horizon, voices unheard, dreams deferred.',
+    medium: 'Acrylic on Board', category: 'Social Commentary',
+    palette: ['#2a1a0a','#8B4513','#D4AF37','#c4a882','#1a0a0a'],
+    style: 'crowd'
+  },
+  {
+    id: 2, key: 'gods',
+    number: 'No. 03', title: 'The Gods are Angry',
+    desc: 'A spiritual narrative drawing from Yoruba cosmology — the sky splits, ochre and crimson rain down upon a trembling earth, the divine forces make themselves known.',
+    medium: 'Mixed Media', category: 'Spiritual Narrative',
+    palette: ['#1a0a00','#8B3000','#D4691E','#D4AF37','#0a0a1a'],
+    style: 'spiritual'
+  },
+  {
+    id: 3, key: 'no-price',
+    number: 'No. 04', title: 'No Price Tag',
+    desc: '"Ko ni iye" — It has no price. A meditation on the things no economy can quantify: dignity, heritage, ancestral memory, and the irreducible worth of the human spirit.',
+    medium: 'Oil on Canvas', category: 'Conceptual',
+    palette: ['#0a0a0a','#D4AF37','#8B6914','#F5F0E8','#1a1a0a'],
+    style: 'abstract'
+  },
+  {
+    id: 4, key: 'harvest',
+    number: 'No. 05', title: 'Harvest',
+    desc: 'A luminous still life celebrating abundance — tropical fruits, warm earth tones, and the quiet dignity of the everyday objects that sustain life on the Lagos table.',
+    medium: 'Oil on Canvas', category: 'Still Life',
+    palette: ['#0a1a00','#2d4a00','#8B6914','#D4AF37','#c44000'],
+    style: 'still-life'
+  },
+  {
+    id: 5, key: 'oju',
+    number: 'No. 06', title: 'Oju Oluwa Nwo E',
+    desc: '"The Eye of God Watches You." A devotional work of quiet intensity — a single omniscient eye emerges from deep shadow, wreathed in golden light, benevolent and absolute.',
+    medium: 'Charcoal & Gold Leaf', category: 'Devotional',
+    palette: ['#050505','#1a1000','#8B6914','#D4AF37','#2a1500'],
+    style: 'eye'
+  },
+  {
+    id: 6, key: 'real-man',
+    number: 'No. 07', title: 'The Real MAN',
+    desc: 'A powerful portrait study interrogating masculine identity in contemporary Nigeria. Strength, vulnerability, and cultural heritage compressed into a single unflinching gaze.',
+    medium: 'Oil on Canvas', category: 'Portrait',
+    palette: ['#0a0500','#3d1a00','#8B4513','#D4AF37','#1a0800'],
+    style: 'man-portrait'
+  }
+];
+
+/* ─────────────────────────────────────────────
+   GENERATIVE ART RENDERER
+───────────────────────────────────────────── */
+function seededRandom(seed) {
+  let s = seed;
+  return () => {
+    s = (s * 1664525 + 1013904223) & 0xffffffff;
+    return (s >>> 0) / 4294967296;
+  };
+}
+
+function renderArt(canvas, artKey, large = false) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const art = artworks.find(a => a.key === artKey) || artworks[0];
+  const rng = seededRandom(art.id * 123 + 7777);
+  const pal = art.palette;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Background gradient
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, pal[0]);
+  bg.addColorStop(1, pal[4] || pal[0]);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const style = art.style;
+
+  if (style === 'portrait' || style === 'man-portrait') {
+    // Background texture
+    for (let i = 0; i < 120; i++) {
+      const x = rng() * W, y = rng() * H;
+      const r = rng() * 80 + 10;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, pal[Math.floor(rng()*pal.length)] + '33');
+      g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    }
+    // Head shape
+    const cx = W * 0.5, cy = H * 0.35;
+    const hg = ctx.createRadialGradient(cx, cy - H*0.05, 0, cx, cy, H * 0.28);
+    hg.addColorStop(0, pal[2] + 'cc');
+    hg.addColorStop(0.6, pal[1] + 'aa');
+    hg.addColorStop(1, 'transparent');
+    ctx.fillStyle = hg;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, W*0.28, H*0.32, 0, 0, Math.PI*2);
+    ctx.fill();
+    // Neck + body silhouette
+    ctx.fillStyle = pal[1] + 'bb';
+    ctx.beginPath();
+    ctx.moveTo(cx - W*0.1, cy + H*0.25);
+    ctx.lineTo(cx - W*0.24, H);
+    ctx.lineTo(cx + W*0.24, H);
+    ctx.lineTo(cx + W*0.1, cy + H*0.25);
+    ctx.closePath();
+    ctx.fill();
+    // Eyes
+    for (let e = -1; e <= 1; e += 2) {
+      ctx.fillStyle = '#F5F0E8cc';
+      ctx.beginPath();
+      ctx.ellipse(cx + e * W*0.09, cy - H*0.02, W*0.05, H*0.022, 0, 0, Math.PI*2);
+      ctx.fill();
+      ctx.fillStyle = '#080808';
+      ctx.beginPath();
+      ctx.ellipse(cx + e * W*0.09, cy - H*0.02, W*0.028, H*0.016, 0, 0, Math.PI*2);
+      ctx.fill();
+    }
+    // Gold stroke accent
+    ctx.strokeStyle = pal[3] + '44';
+    ctx.lineWidth = large ? 2 : 1;
+    for (let i = 0; i < 8; i++) {
+      ctx.beginPath();
+      ctx.moveTo(rng()*W, rng()*H);
+      ctx.bezierCurveTo(rng()*W,rng()*H,rng()*W,rng()*H,rng()*W,rng()*H);
+      ctx.stroke();
+    }
+    if (style === 'man-portrait') {
+      // Beard strokes
+      ctx.strokeStyle = pal[0] + 'bb';
+      ctx.lineWidth = large ? 3 : 1.5;
+      for (let i = 0; i < 30; i++) {
+        const bx = cx + (rng()-0.5)*W*0.35;
+        const by = cy + H*0.1 + rng()*H*0.12;
+        ctx.beginPath();
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx + (rng()-0.5)*W*0.06, by + rng()*H*0.05);
+        ctx.stroke();
+      }
+    }
+  }
+
+  else if (style === 'crowd') {
+    // Sky
+    const sky = ctx.createLinearGradient(0, 0, 0, H * 0.6);
+    sky.addColorStop(0, pal[0]);
+    sky.addColorStop(1, pal[1]);
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H * 0.6);
+    // Ground
+    ctx.fillStyle = pal[4];
+    ctx.fillRect(0, H*0.55, W, H*0.45);
+    // Crowd figures
+    for (let i = 0; i < 80; i++) {
+      const x = rng()*W;
+      const y = H*0.45 + rng()*H*0.45;
+      const h2 = (H - y) * 0.6 + 20;
+      const c = pal[Math.floor(rng()*pal.length)];
+      ctx.fillStyle = c + 'cc';
+      // Body
+      ctx.fillRect(x - 4, y - h2, 8, h2);
+      // Head
+      ctx.beginPath();
+      ctx.arc(x, y - h2 - 5, 5, 0, Math.PI*2);
+      ctx.fillStyle = pal[2] + 'cc';
+      ctx.fill();
+    }
+    // Golden horizon glow
+    const glow = ctx.createLinearGradient(0, H*0.5, 0, H*0.65);
+    glow.addColorStop(0, pal[3] + '55');
+    glow.addColorStop(1, 'transparent');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, H*0.5, W, H*0.15);
+  }
+
+  else if (style === 'spiritual') {
+    // Dark dramatic sky
+    const sky = ctx.createRadialGradient(W*0.5, 0, 0, W*0.5, H*0.4, H*0.8);
+    sky.addColorStop(0, pal[2]);
+    sky.addColorStop(0.5, pal[1]);
+    sky.addColorStop(1, pal[0]);
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+    // Lightning bolts
+    ctx.strokeStyle = pal[3] + 'cc';
+    ctx.lineWidth = large ? 3 : 2;
+    for (let b = 0; b < 4; b++) {
+      ctx.beginPath();
+      let bx = rng()*W, by = 0;
+      ctx.moveTo(bx, by);
+      while (by < H*0.7) {
+        by += rng() * H*0.12 + 20;
+        bx += (rng()-0.5)*W*0.2;
+        ctx.lineTo(bx, by);
+      }
+      ctx.stroke();
+    }
+    // Rain streaks
+    ctx.strokeStyle = pal[2] + '44';
+    ctx.lineWidth = 1;
+    for (let r = 0; r < 200; r++) {
+      ctx.beginPath();
+      ctx.moveTo(rng()*W, rng()*H);
+      ctx.lineTo(rng()*W*0.02 + rng()*W, rng()*H*0.1 + rng()*H);
+      ctx.stroke();
+    }
+    // Glowing orb
+    const orb = ctx.createRadialGradient(W*0.5, H*0.3, 0, W*0.5, H*0.3, W*0.2);
+    orb.addColorStop(0, pal[3] + 'ff');
+    orb.addColorStop(0.5, pal[3] + '44');
+    orb.addColorStop(1, 'transparent');
+    ctx.fillStyle = orb;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  else if (style === 'abstract') {
+    // Gold abstract forms
+    for (let i = 0; i < 20; i++) {
+      const x = rng()*W, y = rng()*H;
+      const g = ctx.createLinearGradient(x-W*0.3, y, x+W*0.3, y+H*0.3);
+      g.addColorStop(0, pal[Math.floor(rng()*pal.length)] + (rng() > 0.5 ? 'aa' : '55'));
+      g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      const pts = 3 + Math.floor(rng()*4);
+      ctx.moveTo(x + rng()*W*0.3, y + rng()*H*0.3);
+      for (let p = 0; p < pts; p++) {
+        ctx.lineTo(x + (rng()-0.5)*W*0.5, y + (rng()-0.5)*H*0.5);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+    // Price tag shape (no price!)
+    ctx.strokeStyle = pal[3] + '55';
+    ctx.lineWidth = large ? 2 : 1;
+    ctx.beginPath();
+    const tx = W*0.5, ty = H*0.4;
+    ctx.moveTo(tx, ty - H*0.12);
+    ctx.lineTo(tx + W*0.18, ty);
+    ctx.lineTo(tx, ty + H*0.12);
+    ctx.lineTo(tx - W*0.18, ty);
+    ctx.closePath();
+    ctx.stroke();
+    // X through it
+    ctx.strokeStyle = pal[3] + '77';
+    ctx.lineWidth = large ? 3 : 1.5;
+    ctx.beginPath();
+    ctx.moveTo(tx - W*0.12, ty - H*0.08);
+    ctx.lineTo(tx + W*0.12, ty + H*0.08);
+    ctx.moveTo(tx + W*0.12, ty - H*0.08);
+    ctx.lineTo(tx - W*0.12, ty + H*0.08);
+    ctx.stroke();
+  }
+
+  else if (style === 'still-life') {
+    // Table surface
+    const table = ctx.createLinearGradient(0, H*0.55, 0, H);
+    table.addColorStop(0, pal[1]);
+    table.addColorStop(1, pal[0]);
+    ctx.fillStyle = table;
+    ctx.fillRect(0, H*0.55, W, H*0.45);
+    // Background
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, H*0.6);
+    bgGrad.addColorStop(0, pal[4]);
+    bgGrad.addColorStop(1, pal[1]);
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H*0.58);
+    // Fruit bowl
+    ctx.fillStyle = pal[2] + 'cc';
+    ctx.beginPath();
+    ctx.ellipse(W*0.5, H*0.62, W*0.28, H*0.06, 0, 0, Math.PI*2);
+    ctx.fill();
+    // Fruits
+    const fruits = [
+      {x:0.35,y:0.52,r:0.08,c:pal[4]},
+      {x:0.5, y:0.50,r:0.09,c:'#c44000'},
+      {x:0.65,y:0.52,r:0.08,c:pal[3]},
+      {x:0.42,y:0.46,r:0.07,c:'#2d4a00'},
+      {x:0.58,y:0.46,r:0.07,c:'#8B4513'},
+    ];
+    fruits.forEach(f => {
+      const fg = ctx.createRadialGradient(W*f.x - W*f.r*0.2, H*f.y - H*f.r*0.2, 0, W*f.x, H*f.y, W*f.r);
+      fg.addColorStop(0, f.c + 'ff');
+      fg.addColorStop(1, f.c + '44');
+      ctx.fillStyle = fg;
+      ctx.beginPath();
+      ctx.ellipse(W*f.x, H*f.y, W*f.r, H*f.r*1.1, 0, 0, Math.PI*2);
+      ctx.fill();
+    });
+  }
+
+  else if (style === 'eye') {
+    // Deep dark background
+    ctx.fillStyle = '#050505';
+    ctx.fillRect(0,0,W,H);
+    // Subtle radial glow
+    const deepGlow = ctx.createRadialGradient(W*0.5, H*0.42, 0, W*0.5, H*0.42, W*0.5);
+    deepGlow.addColorStop(0, pal[3] + '22');
+    deepGlow.addColorStop(1, 'transparent');
+    ctx.fillStyle = deepGlow;
+    ctx.fillRect(0,0,W,H);
+    // Eye white
+    ctx.fillStyle = '#F5F0E8ee';
+    ctx.beginPath();
+    ctx.ellipse(W*0.5, H*0.42, W*0.35, H*0.16, 0, 0, Math.PI*2);
+    ctx.fill();
+    // Iris
+    const iris = ctx.createRadialGradient(W*0.5, H*0.42, 0, W*0.5, H*0.42, W*0.16);
+    iris.addColorStop(0, pal[0]);
+    iris.addColorStop(0.3, pal[1]);
+    iris.addColorStop(0.7, pal[2]);
+    iris.addColorStop(1, pal[3]);
+    ctx.fillStyle = iris;
+    ctx.beginPath();
+    ctx.arc(W*0.5, H*0.42, W*0.16, 0, Math.PI*2);
+    ctx.fill();
+    // Pupil
+    ctx.fillStyle = '#000000';
+    ctx.beginPath();
+    ctx.arc(W*0.5, H*0.42, W*0.07, 0, Math.PI*2);
+    ctx.fill();
+    // Pupil highlight
+    ctx.fillStyle = 'rgba(255,255,255,0.4)';
+    ctx.beginPath();
+    ctx.arc(W*0.46, H*0.40, W*0.025, 0, Math.PI*2);
+    ctx.fill();
+    // Eye outline
+    ctx.strokeStyle = pal[3] + '88';
+    ctx.lineWidth = large ? 2 : 1;
+    ctx.beginPath();
+    ctx.ellipse(W*0.5, H*0.42, W*0.35, H*0.16, 0, 0, Math.PI*2);
+    ctx.stroke();
+    // Rays emanating
+    for (let r = 0; r < 16; r++) {
+      const angle = (r / 16) * Math.PI * 2;
+      const dist = W * 0.22;
+      ctx.strokeStyle = pal[3] + '22';
+      ctx.lineWidth = large ? 2 : 1;
+      ctx.beginPath();
+      ctx.moveTo(W*0.5 + Math.cos(angle)*dist*0.5, H*0.42 + Math.sin(angle)*dist*0.3);
+      ctx.lineTo(W*0.5 + Math.cos(angle)*dist, H*0.42 + Math.sin(angle)*dist*0.6);
+      ctx.stroke();
+    }
+  }
+
+  // Vignette overlay
+  const vig = ctx.createRadialGradient(W*0.5, H*0.5, 0, W*0.5, H*0.5, Math.max(W,H)*0.7);
+  vig.addColorStop(0, 'transparent');
+  vig.addColorStop(1, 'rgba(0,0,0,0.7)');
+  ctx.fillStyle = vig;
+  ctx.fillRect(0,0,W,H);
+
+  // Painted canvas texture effect (fine horizontal lines)
+  ctx.fillStyle = 'rgba(0,0,0,0.03)';
+  for (let ly = 0; ly < H; ly += 4) {
+    if (rng() > 0.5) ctx.fillRect(0, ly, W, 1);
+  }
+}
+
+/* ─────────────────────────────────────────────
+   INIT ALL CANVASES
+───────────────────────────────────────────── */
+function initCanvases() {
+  document.querySelectorAll('canvas.art-canvas').forEach(canvas => {
+    const key = canvas.dataset.art;
+    renderArt(canvas, key, false);
+  });
+}
+
+/* ─────────────────────────────────────────────
+   LOADER
+───────────────────────────────────────────── */
+window.addEventListener('DOMContentLoaded', () => {
+  initCanvases();
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 1600);
+});
+
+/* ─────────────────────────────────────────────
+   CUSTOM CURSOR
+───────────────────────────────────────────── */
+const cursorDot  = document.getElementById('cursor-dot');
+const cursorRing = document.getElementById('cursor-ring');
+let mouseX = 0, mouseY = 0;
+let ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursorDot.style.left = mouseX + 'px';
+  cursorDot.style.top  = mouseY + 'px';
+});
+
+function animateCursor() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  cursorRing.style.left = ringX + 'px';
+  cursorRing.style.top  = ringY + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+document.querySelectorAll('a, button, .art-card, .gallery-grid-item').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+});
+
+document.addEventListener('mousedown', () => document.body.classList.add('cursor-click'));
+document.addEventListener('mouseup',   () => document.body.classList.remove('cursor-click'));
+
+/* ─────────────────────────────────────────────
+   SCROLL REVEAL
+───────────────────────────────────────────── */
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('revealed');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* ─────────────────────────────────────────────
+   NAVBAR SCROLL STATE
+───────────────────────────────────────────── */
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+}, { passive: true });
+
+/* ─────────────────────────────────────────────
+   CAROUSEL CONTROLS
+───────────────────────────────────────────── */
+const carousel = document.getElementById('carousel');
+let paused = false;
+
+document.getElementById('carousel-pause').addEventListener('click', () => {
+  paused = true;
+  carousel.style.animationPlayState = 'paused';
+});
+document.getElementById('carousel-play').addEventListener('click', () => {
+  paused = false;
+  carousel.style.animationPlayState = 'running';
+});
+
+/* ─────────────────────────────────────────────
+   TILT EFFECT ON ART CARDS
+───────────────────────────────────────────── */
+document.querySelectorAll('.art-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 24;
+    const y = ((e.clientY - rect.top)  / rect.height - 0.5) * -24;
+    const currentTransform = card.style.transform || '';
+    // Extract existing rotateY (from carousel position) — keep it via CSS variable
+    card.style.setProperty('--tilt-x', y + 'deg');
+    card.style.setProperty('--tilt-y', x + 'deg');
+    card.classList.add('tilt-active');
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.removeProperty('--tilt-x');
+    card.style.removeProperty('--tilt-y');
+    card.classList.remove('tilt-active');
+  });
+});
+
+/* ─────────────────────────────────────────────
+   LIGHTBOX
+───────────────────────────────────────────── */
+const lightbox = document.getElementById('lightbox');
+const lbCanvas  = document.getElementById('lb-canvas');
+
+function openLightbox(id) {
+  const art = artworks[id];
+  document.getElementById('lb-number').textContent   = art.number;
+  document.getElementById('lb-title').textContent    = art.title;
+  document.getElementById('lb-desc').textContent     = art.desc;
+  document.getElementById('lb-medium').textContent   = art.medium;
+  document.getElementById('lb-category').textContent = art.category;
+  renderArt(lbCanvas, art.key, true);
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.art-card').forEach(card => {
+  card.addEventListener('click', () => {
+    openLightbox(+card.dataset.id);
+    if (paused === false) {
+      carousel.style.animationPlayState = 'paused';
+    }
+  });
+});
+
+document.getElementById('lb-close').addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', e => {
+  if (e.target === lightbox) closeLightbox();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLightbox();
+});
+
+/* ─────────────────────────────────────────────
+   PARALLAX HERO GRID on mouse move
+───────────────────────────────────────────── */
+const heroGrid = document.querySelector('.hero-grid-lines');
+document.addEventListener('mousemove', e => {
+  const dx = (e.clientX / window.innerWidth  - 0.5) * 20;
+  const dy = (e.clientY / window.innerHeight - 0.5) * 20;
+  if (heroGrid) {
+    heroGrid.style.transform = `translate(${dx}px, ${dy}px)`;
+  }
+});
+
+/* ─────────────────────────────────────────────
+   SHIMMER ON QUOTE (parallax scroll)
+───────────────────────────────────────────── */
+const quoteText = document.querySelector('.quote-text');
+window.addEventListener('scroll', () => {
+  if (!quoteText) return;
+  const rect = quoteText.getBoundingClientRect();
+  const center = rect.top + rect.height / 2;
+  const progress = 1 - center / window.innerHeight;
+  const pos = (progress * 150).toFixed(1);
+  quoteText.style.backgroundPosition = `${pos}% center`;
+}, { passive: true });
+
+</script>
+</body>
+</html>
